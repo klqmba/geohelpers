@@ -1,7 +1,51 @@
 import pandas as pd
 from rasterstats import zonal_stats
 from pyproj import CRS
-import numbers
+import numbers, time
+
+eu27 = [
+    'AT',
+    'BE',
+    'DK',
+    'ES',
+    'FI',
+    'FR',
+    'DE',
+    'EL',
+    'IE',
+    'IT',
+    'NL',
+    'PT',
+    'SE',
+    'BG',
+    'CY',
+    'CZ',
+    'EE',
+    'HU',
+    'LV',
+    'LT',
+    'MT',
+    'PL',
+    'RO',
+    'SI',
+    'SK',
+    'LU',
+    'HR',
+]
+efta =[
+    'CH',
+    'NO',
+    'LI',
+    'IS'
+]
+other_countries_of_interest = [
+    'UK',
+]
+
+def get_timestamp():
+    cur_timestamp = datetime.datetime.now()
+    cur_strftime = cur_timestamp.strftime("%Y-%m-%d-%H-%M-%S")
+    return cur_strftime
 
 def f3(df,d): 
     '''
@@ -36,6 +80,7 @@ def f4(df,d):
     ref = ' and '.join(aux)
 #     print(ref)
     return df.query(ref)
+    
 def get_grid_info(df,raster_path, agg='sum', col='VOL', all_touched=False):
     df_orig_crs = df.crs
     dataset = rasterio.open(raster_path)
